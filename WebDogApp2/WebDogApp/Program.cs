@@ -1,6 +1,9 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using WebDogApp.Core.Contracts;
+using WebDogApp.Core.Services;
 using WebDogApp.Infrastructure.Data;
+using WebDogApp.Infrastructure.Data.Infrastructure;
 
 namespace WebDogApp
 {
@@ -16,8 +19,10 @@ namespace WebDogApp
                 options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-            //builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
-            //    .AddEntityFrameworkStores<ApplicationDbContext>();
+            builder.Services.AddDbContext<ApplicationDbContext>(options =>
+    options.UseLazyLoadingProxies()
+        .UseSqlServer(connectionString));
+
             builder.Services.AddDefaultIdentity<IdentityUser>(options =>
             {
                 options.SignIn.RequireConfirmedAccount = false;
@@ -32,7 +37,11 @@ namespace WebDogApp
 
             builder.Services.AddControllersWithViews();
 
+            builder.Services.AddTransient<IBreedService, BreedService>();
+
             var app = builder.Build();
+
+            app.PrepareDatabase();
 
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
