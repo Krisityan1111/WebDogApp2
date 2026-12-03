@@ -9,19 +9,21 @@ using WebDogApp.Models.Dog;
 
 namespace WebDogApp.Controllers
 {
-    private readonly ApplicationDbContext _context;
-    private readonly IDogService _dogService;
-    private readonly IBreedService _breedService;
-
-    public DogController(IDogService dogsService, IBreedService breedService, ApplicationDbContext context)
-    {
-        this._dogService = dogsService;
-        this._breedService = breedService;
-        _context = context;
-    }
+   
+    
 
     public class DogController : Controller
     {
+        private readonly IDogService _dogService;
+        private readonly IBreedService _breedService;
+
+        public DogController(IDogService dogsService, IBreedService breedService)
+        {
+            this._dogService = dogsService;
+            this._breedService = breedService;
+
+        }
+
         // GET: DogController
         public IActionResult Index(string searchStringBreed, string searchStringName)
         {
