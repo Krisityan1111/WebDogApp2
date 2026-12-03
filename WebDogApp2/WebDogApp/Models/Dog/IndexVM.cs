@@ -18,4 +18,6 @@ namespace WebDogApp.Models.Dog
         [Display(Name = "Dog Picture")]
         public string Picture { get; set; } = null!;
     }
+
+
 }
